@@ -13,8 +13,11 @@ Original prompt: Build and launch a miniclip-style platform repo (`ai-arcade`) w
 - Created new standalone git repository and pushed to GitHub: `https://github.com/HJSTheJoker/ai-arcade`.
 - Linked and deployed to Vercel production with London runtime region (`lhr1`).
 - Live production alias: `https://ai-arcade-gilt.vercel.app`.
+- Logged into Supabase CLI and linked project `amnpzxusyjwkelwcwxdx` (West EU London).
+- Applied DB migrations to remote Supabase project.
+- Added guest identity fallback so profile + score APIs work even when anonymous auth is disabled.
+- Verified guest score submission and leaderboard retrieval against production-like local server.
 
 ## Remaining Setup Steps (Account-bound)
-- Supabase login + project creation in London/EU.
-- Vercel project link + environment variable injection.
-- Add GitHub Actions workflow file back once `gh` token has `workflow` scope.
+- Optional: enable Supabase anonymous auth in dashboard if you want session-based guest auth in addition to UUID guest fallback.
+- Optional: update Supabase CLI to latest.

@@ -1,17 +1,19 @@
 import { NextResponse } from "next/server";
 
-import { getUserIdFromAuthorizationHeader } from "@/lib/auth";
+import { getActorIdentity } from "@/lib/auth";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
-import { parseScoreInput } from "@/lib/validation";
+import { parseDisplayName, parseScoreInput } from "@/lib/validation";
 
 const recentSubmissions = new Map<string, number>();
 const RATE_LIMIT_MS = 1200;
 
 export async function POST(request: Request) {
-  const userId = await getUserIdFromAuthorizationHeader(request.headers.get("authorization"));
-  if (!userId) {
+  const actor = await getActorIdentity(request);
+  if (!actor) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+  const userId = actor.userId;
+  const headerDisplayName = request.headers.get("x-display-name");
 
   const now = Date.now();
   const lastSubmissionAt = recentSubmissions.get(userId) ?? 0;
@@ -35,17 +37,19 @@ export async function POST(request: Request) {
   }
 
   const { slug, score, seed, durationMs } = parsed.value;
+  const parsedName = parseDisplayName(headerDisplayName ?? `Guest-${userId.slice(0, 6)}`);
+  const displayName = parsedName.ok ? parsedName.value : `Guest-${userId.slice(0, 6)}`;
 
-  const profileUpsert = await admin.from("profiles").upsert(
+  const profileInsert = await admin.from("profiles").upsert(
     {
       id: userId,
-      display_name: `Guest-${userId.slice(0, 6)}`,
+      display_name: displayName,
     },
-    { onConflict: "id" }
+    { onConflict: "id", ignoreDuplicates: true }
   );
 
-  if (profileUpsert.error) {
-    return NextResponse.json({ error: profileUpsert.error.message }, { status: 500 });
+  if (profileInsert.error) {
+    return NextResponse.json({ error: profileInsert.error.message }, { status: 500 });
   }
 
   const gameUpsert = await admin

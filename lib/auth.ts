@@ -16,3 +16,26 @@ export async function getUserIdFromAuthorizationHeader(
 
   return data.user.id;
 }
+
+function isUuid(value: string): boolean {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+    value
+  );
+}
+
+export type ActorIdentity = {
+  userId: string;
+  isGuest: boolean;
+};
+
+export async function getActorIdentity(request: Request): Promise<ActorIdentity | null> {
+  const authUserId = await getUserIdFromAuthorizationHeader(request.headers.get("authorization"));
+  if (authUserId) {
+    return { userId: authUserId, isGuest: false };
+  }
+
+  const guestId = request.headers.get("x-guest-id")?.trim() ?? "";
+  if (!guestId || !isUuid(guestId)) return null;
+
+  return { userId: guestId, isGuest: true };
+}

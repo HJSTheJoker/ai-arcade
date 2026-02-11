@@ -16,7 +16,7 @@ export function PlayShell({ game }: { game: GameManifest }) {
   const [submitStatus, setSubmitStatus] = useState<string>("");
   const [lastSubmittedKey, setLastSubmittedKey] = useState<string>("");
 
-  const { accessToken, displayName, loading } = useArcade();
+  const { accessToken, displayName, loading, userId } = useArcade();
 
   const submitScore = useCallback(
     async (score: number, seed?: number) => {
@@ -27,6 +27,8 @@ export function PlayShell({ game }: { game: GameManifest }) {
         headers: {
           "Content-Type": "application/json",
           ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+          ...(!accessToken && userId ? { "x-guest-id": userId } : {}),
+          ...(displayName ? { "x-display-name": displayName } : {}),
         },
         body: JSON.stringify({
           slug: game.slug,
@@ -43,7 +45,7 @@ export function PlayShell({ game }: { game: GameManifest }) {
 
       setSubmitStatus("Score submitted.");
     },
-    [accessToken, game.slug]
+    [accessToken, displayName, game.slug, userId]
   );
 
   useEffect(() => {
@@ -65,7 +67,7 @@ export function PlayShell({ game }: { game: GameManifest }) {
         if (uniqueKey === lastSubmittedKey) return;
         setLastSubmittedKey(uniqueKey);
 
-        if (!accessToken) {
+        if (!accessToken && !userId) {
           setSubmitStatus("Sign-in/session missing. Score not synced yet.");
           return;
         }
@@ -76,7 +78,7 @@ export function PlayShell({ game }: { game: GameManifest }) {
 
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [accessToken, game.slug, lastSubmittedKey, submitScore]);
+  }, [accessToken, game.slug, lastSubmittedKey, submitScore, userId]);
 
   return (
     <section className="play-grid">

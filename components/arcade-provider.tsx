@@ -43,10 +43,21 @@ function ensureLocalGuestIdentity() {
 }
 
 async function fetchProfile(accessToken: string) {
+  return fetchProfileForIdentity({ accessToken, guestId: null });
+}
+
+async function fetchProfileForIdentity({
+  accessToken,
+  guestId,
+}: {
+  accessToken: string | null;
+  guestId: string | null;
+}) {
   const res = await fetch("/api/profile", {
     method: "GET",
     headers: {
-      Authorization: `Bearer ${accessToken}`,
+      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+      ...(guestId ? { "x-guest-id": guestId } : {}),
     },
   });
 
@@ -68,8 +79,14 @@ export function ArcadeProvider({ children }: { children: ReactNode }) {
     if (!session) {
       const local = ensureLocalGuestIdentity();
       setUserId(local.guestId);
-      setDisplayNameState(local.name);
       setAccessToken(null);
+      const profileName = await fetchProfileForIdentity({ accessToken: null, guestId: local.guestId });
+      if (profileName) {
+        setDisplayNameState(profileName);
+        localStorage.setItem(STORAGE_NAME, profileName);
+      } else {
+        setDisplayNameState(local.name);
+      }
       return;
     }
 
@@ -109,7 +126,9 @@ export function ArcadeProvider({ children }: { children: ReactNode }) {
 
       if (!session) {
         const anonymousRes = await supabase.auth.signInAnonymously();
-        session = anonymousRes.data.session;
+        if (!anonymousRes.error) {
+          session = anonymousRes.data.session;
+        }
       }
 
       if (!active) return;
@@ -139,6 +158,23 @@ export function ArcadeProvider({ children }: { children: ReactNode }) {
       }
 
       if (!supabase || !accessToken) {
+        if (userId) {
+          const guestRes = await fetch("/api/profile", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-guest-id": userId,
+            },
+            body: JSON.stringify({ displayName: nextName }),
+          });
+
+          if (guestRes.ok) {
+            setDisplayNameState(nextName);
+            localStorage.setItem(STORAGE_NAME, nextName);
+            return { ok: true, message: "Display name updated." };
+          }
+        }
+
         setDisplayNameState(nextName);
         localStorage.setItem(STORAGE_NAME, nextName);
         return { ok: true, message: "Saved locally for guest mode." };
@@ -162,7 +198,7 @@ export function ArcadeProvider({ children }: { children: ReactNode }) {
       localStorage.setItem(STORAGE_NAME, nextName);
       return { ok: true, message: "Display name updated." };
     },
-    [accessToken, supabase]
+    [accessToken, supabase, userId]
   );
 
   const sendMagicLink = useCallback(

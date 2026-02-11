@@ -49,11 +49,12 @@ If Supabase env vars are missing, the app still runs in local guest mode (no clo
 supabase login
 ```
 2. Create project in **London** if available; otherwise choose nearest EU region.
-3. Run migration SQL in your project:
+3. Run migrations in your project:
 - `supabase/migrations/202602110001_arcade_schema.sql`
+- `supabase/migrations/202602110002_guest_identity.sql`
 4. In Supabase Dashboard:
-- Enable **Anonymous Sign-Ins** (Auth settings)
 - Keep magic-link email auth enabled
+- Anonymous sign-in is recommended, but not required for leaderboard sync in this repo
 5. Copy project values into `.env.local`:
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=...
@@ -120,3 +121,8 @@ npm run build
 - Vercel functions are configured as London-first.
 - Supabase should be created in London when available.
 - If London is unavailable for any service, pick the nearest EU region and document it in deployment notes.
+
+## Guest Mode Behavior
+- If Supabase env vars are missing, the app runs in local guest-only mode (no cloud score sync).
+- If Supabase is configured but anonymous auth is disabled, the app still syncs guest scores via a generated guest UUID (`x-guest-id`) through server API routes.
+- Signed-in users (magic link) still use bearer-token auth automatically.

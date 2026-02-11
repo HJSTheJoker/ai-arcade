@@ -1,14 +1,15 @@
 import { NextResponse } from "next/server";
 
-import { getUserIdFromAuthorizationHeader } from "@/lib/auth";
+import { getActorIdentity } from "@/lib/auth";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { parseDisplayName } from "@/lib/validation";
 
 export async function GET(request: Request) {
-  const userId = await getUserIdFromAuthorizationHeader(request.headers.get("authorization"));
-  if (!userId) {
+  const actor = await getActorIdentity(request);
+  if (!actor) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+  const userId = actor.userId;
 
   const admin = getSupabaseAdminClient();
   if (!admin) {
@@ -35,10 +36,11 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const userId = await getUserIdFromAuthorizationHeader(request.headers.get("authorization"));
-  if (!userId) {
+  const actor = await getActorIdentity(request);
+  if (!actor) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+  const userId = actor.userId;
 
   const admin = getSupabaseAdminClient();
   if (!admin) {
