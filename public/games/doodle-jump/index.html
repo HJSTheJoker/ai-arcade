@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sky Hopper</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-frame">
+      <canvas id="game" aria-label="Sky Hopper game canvas"></canvas>
+
+      <div id="ui" aria-live="polite">
+        <section id="menu" class="panel">
+          <h1>Sky Hopper</h1>
+          <p class="subhead">An infinite, procedurally generated jump-up game.</p>
+
+          <div class="row">
+            <button id="start-btn" type="button">Start</button>
+            <button id="seed-btn" type="button" class="ghost" title="Generate a new seed">
+              New Seed
+            </button>
+          </div>
+
+          <div class="controls">
+            <div><span class="key">←</span><span class="key">→</span> or <span class="key">A</span><span class="key">D</span> move</div>
+            <div><span class="key">Space</span> shoot</div>
+            <div><span class="key">P</span> pause</div>
+            <div><span class="key">R</span> / <span class="key">Enter</span> restart</div>
+            <div><span class="key">F</span> fullscreen</div>
+            <div>Mouse/touch: move by pointing, click/tap to shoot</div>
+          </div>
+
+          <div class="meta">
+            <div>Seed: <span id="seed-label">-</span></div>
+            <div class="tiny">Tip: add <code>?seed=12345</code> to the URL to replay a run.</div>
+          </div>
+        </section>
+
+        <section id="gameover" class="panel hidden">
+          <h2>Game Over</h2>
+          <p id="final-score" class="subhead">Score: 0</p>
+          <div class="row">
+            <button id="restart-btn" type="button">Restart</button>
+            <button id="back-btn" type="button" class="ghost">Back To Menu</button>
+          </div>
+        </section>
+
+        <div id="paused" class="toast hidden">Paused (press P to resume)</div>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
+

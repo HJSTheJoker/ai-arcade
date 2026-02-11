@@ -1,0 +1,18 @@
+# Node/Next
+node_modules/
+.next/
+out/
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Artifacts
+coverage/
+output/
+supabase/.temp/
+tsconfig.tsbuildinfo
+
+# OS
+.DS_Store

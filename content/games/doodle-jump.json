@@ -1,0 +1,11 @@
+{
+  "slug": "doodle-jump",
+  "title": "Sky Hopper",
+  "description": "Procedurally generated jump-up platformer with moving/breakable platforms, powerups, enemies, and shooting.",
+  "category": "Arcade",
+  "embedPath": "/games/doodle-jump/index.html",
+  "tags": ["platformer", "endless", "procedural", "mobile"],
+  "supportsLeaderboard": true,
+  "supportsGuest": true,
+  "version": "1.0.0"
+}
