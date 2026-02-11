@@ -10,8 +10,11 @@ Original prompt: Build and launch a miniclip-style platform repo (`ai-arcade`) w
 - Added Vercel function region config (London-first + EU fallback list).
 - Added helper script for future game onboarding (`npm run game:add`).
 - Added CI workflow (`lint`, `typecheck`, `build`).
+- Created new standalone git repository and pushed to GitHub: `https://github.com/HJSTheJoker/ai-arcade`.
+- Linked and deployed to Vercel production with London runtime region (`lhr1`).
+- Live production alias: `https://ai-arcade-gilt.vercel.app`.
 
 ## Remaining Setup Steps (Account-bound)
 - Supabase login + project creation in London/EU.
 - Vercel project link + environment variable injection.
-- GitHub repo creation/push from this folder.
+- Add GitHub Actions workflow file back once `gh` token has `workflow` scope.

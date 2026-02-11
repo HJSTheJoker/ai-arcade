@@ -63,8 +63,9 @@ SUPABASE_SERVICE_ROLE_KEY=...
 
 ## Vercel Deployment (London First, EU Fallback)
 `vercel.json` already sets function regions to:
-- `lhr1` first
-- then `fra1`, `cdg1`, `arn1` as EU fallback
+- `lhr1` (London)
+
+Note: on Vercel Hobby, multi-region serverless is restricted. This project is configured to London-only (`lhr1`) for compatibility. If you upgrade to Pro/Enterprise, you can reintroduce EU fallback regions.
 
 Deploy steps:
 1. Create/link project in Vercel.
@@ -73,6 +74,9 @@ Deploy steps:
 ```bash
 vercel --prod
 ```
+
+Current production alias (as of 2026-02-11):
+- `https://ai-arcade-gilt.vercel.app`
 
 ## GitHub Bootstrap
 This folder is designed to be a standalone repository named `ai-arcade`.
@@ -84,6 +88,10 @@ git add -A
 git commit -m "feat(platform): bootstrap ai-arcade with doodle-jump"
 gh repo create ai-arcade --public --source=. --remote=origin --push
 ```
+
+If your `gh` token is missing `workflow` scope, pushing changes that include `.github/workflows/*` will fail. In that case:
+1. add the scope by re-authing `gh`
+2. then add workflow files back and push
 
 ## Add A New Game
 Use the helper script:
