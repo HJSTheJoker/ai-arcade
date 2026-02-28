@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Undersea Diver</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-frame">
+      <canvas id="game" aria-label="Undersea Diver canvas"></canvas>
+
+      <div id="ui" aria-live="polite">
+        <section id="menu" class="panel">
+          <h1>Undersea Diver</h1>
+          <p class="subhead">
+            Dive from the boat, spear threats, collect fish and gems, then return alive to extract your haul.
+          </p>
+
+          <div class="row">
+            <button id="start-btn" type="button">Start Dive</button>
+            <button id="seed-btn" type="button" class="ghost" title="Generate a new seed">New Seed</button>
+          </div>
+
+          <div class="controls">
+            <div><span class="key">WASD</span> / <span class="key">Arrows</span> swim</div>
+            <div><span class="key">Space</span> spear</div>
+            <div><span class="key">Tap</span> shoot toward touch/cursor</div>
+            <div><span class="key">P</span> pause</div>
+            <div><span class="key">R</span> / <span class="key">Enter</span> restart</div>
+            <div><span class="key">F</span> fullscreen</div>
+          </div>
+
+          <div class="meta">
+            <div>Seed: <span id="seed-label">-</span></div>
+            <div class="tiny">Tip: append <code>?seed=12345</code> to replay the same procedural run.</div>
+          </div>
+        </section>
+
+        <section id="gameover" class="panel hidden">
+          <h2>Dive Ended</h2>
+          <p id="final-score" class="subhead">Extracted score: 0</p>
+          <div class="row">
+            <button id="restart-btn" type="button">Dive Again</button>
+            <button id="back-btn" type="button" class="ghost">Back To Menu</button>
+          </div>
+        </section>
+
+        <div id="paused" class="toast hidden">Paused (press P to resume)</div>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>

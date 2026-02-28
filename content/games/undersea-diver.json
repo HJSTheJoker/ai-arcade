@@ -1,0 +1,11 @@
+{
+  "slug": "undersea-diver",
+  "title": "Undersea Diver",
+  "description": "Procedural side-view dive-and-extract adventure: collect fish and gems, spear threats, and bank your haul at the boat.",
+  "category": "Arcade",
+  "embedPath": "/games/undersea-diver/index.html",
+  "tags": ["diving", "procedural", "survival", "extraction", "mobile"],
+  "supportsLeaderboard": true,
+  "supportsGuest": true,
+  "version": "1.0.0"
+}
